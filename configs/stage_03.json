@@ -1,0 +1,22 @@
+{
+  "protocol_version": 1,
+  "blas_threads": 1,
+  "families": ["linear", "l1"],
+  "conditions": [10, 100],
+  "smoke": {"dimensions": [10, 50], "seeds": [11], "conditions": [10]},
+  "development": {"dimensions": [50], "seeds": [11, 29]},
+  "evaluation": {"dimensions": [10, 50, 100, 500], "seeds": [101, 202]},
+  "stopping": {"case": 3, "tol": 0.00001, "strict": true, "max_iter": 10000, "check_initial": true, "feasibility": null},
+  "timing_repeats": 3,
+  "gamma_multipliers": [0.05, 1, 5],
+  "c_grid": [0, 0.1, 0.5, 1, 2, 5, 10],
+  "p_grid": [1.1, 1.5, 2, 3],
+  "p_sweep_c": [0.5, 2],
+  "irfbsm": {"mu": 0.5, "theta": 0.8, "alpha": 0.1},
+  "sa_ifb": {"mu_step": 0.5, "tau": 0.1, "alpha_power": 0.99, "eta_power": 1.1, "summable_power": 3.0},
+  "fixed_step_multiplier": 0.9,
+  "line_search": {"gamma_multiplier": 5, "mu": 0.9, "beta": 0.5, "max_backtracks": 60},
+  "l1": {"sigma1": 0.05, "sigma2": 0.1},
+  "selection": "success_rate_then_median_paired_wall_ratio_then_iteration_ratio_then_smaller_c_then_p",
+  "scope": "Diagonal PSD/SPD synthetic families only; no financial data; evaluation seeds held out."
+}

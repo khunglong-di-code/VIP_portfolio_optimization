@@ -1,0 +1,14 @@
+c,p,mu_eff_upper,mu_eff_always_below_one,parameter_group,convergence_guaranteed
+0.0,2.0,0.5,True,A,False
+0.1,2.0,0.525,True,A,False
+0.5,1.1,0.7332582478842018,True,A,False
+0.5,1.5,0.6767766952966369,True,A,False
+0.5,2.0,0.625,True,A,False
+0.5,3.0,0.5625,True,A,False
+1.0,2.0,0.75,True,A,False
+2.0,1.1,1.4330329915368074,False,B_exploratory,False
+2.0,1.5,1.2071067811865475,False,B_exploratory,False
+2.0,2.0,1.0,False,B_exploratory,False
+2.0,3.0,0.75,True,A,False
+5.0,2.0,1.75,False,B_exploratory,False
+10.0,2.0,3.0,False,B_exploratory,False

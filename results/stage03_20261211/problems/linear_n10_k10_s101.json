@@ -1,0 +1,16 @@
+{
+  "problem_id": "linear_n10_k10_s101",
+  "family": "linear",
+  "dimension": 10,
+  "condition": 10.0,
+  "seed": 101,
+  "L": 9.766534914752826,
+  "gamma_ref": 0.10239045974119759,
+  "kkt_residual": 7.30926101991863e-16,
+  "prox_error": 0.0,
+  "reference_residual": 2.482534153247273e-16,
+  "gradient_relative_error": 5.0238356726015125e-11,
+  "lipschitz_test_ratio": 5.72027384366623,
+  "data_sha256": "4615c9e9138f89547f714f4973a3ac8a5061b20acba1fd948cc69a0a404e291c",
+  "setup_wall_seconds": 0.0008947000023908913
+}

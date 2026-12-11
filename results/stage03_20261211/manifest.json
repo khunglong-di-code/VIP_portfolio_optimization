@@ -1,0 +1,31 @@
+{
+  "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+  "executable": "C:\\Users\\DoKhu\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+  "numpy": "2.2.6",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+  "threads": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "solver_sha256": {
+    "IRFBSM_relaxed_mu.py": "c947b40779aaace61ad7e965522ec864898bab947c05f36e2f4ccff798828c0e",
+    "stopping_criteria.py": "c62d0e968126b3b2a68373e7520879f918de77f42c5feb169b28cf967c75fb64",
+    "IRFBSM.py": "445566f85a85530310f9e1702d3f11474a7c7834b261f43c202133e46b843af8",
+    "SA_IFB.py": "e52c93d9d9aaf8117b03de3b2e70012145c3368ed06679a71f73ae56cf3263d4",
+    "FBM.py": "52b1d6c95bf6995176a25169ad697222db8cf8575c51ef304db9c6e79af79bd9",
+    "MFBSM_Tseng.py": "4837221445bdbeeb569bc35539d4807772d409651bf5b0f78176ec0d67e1a099",
+    "RMFBSM.py": "304f02c555bb8897fb459c8aac3488fa710febcf8d37702337c06e43507ca7a0",
+    "MFBSM_Tseng_LS.py": "1328f699c2f786a53008b1f94aa0e9888e982b8c0b03738412f3c26e3383b57d",
+    "common_libs.py": "c68d0e521d3da88e3cae9d594d0252e870d2241a1f1ce6a98684c7069cf444b1"
+  },
+  "generator_sha256": {
+    "D:\\A. Học tập đại học\\Đồ án 2\\Code\\experiments\\benchmark_vi.py": "f926f66c63b1bda2ba1a93c0426f23b1414da7aad1e78abc7c5dae07c885a6a1",
+    "experiments\\synthetic_problems.py": "3fec30b37ba139bb3913b4e2c16f3e7639fd58fe370192c4f9bcf99d858b6179"
+  },
+  "config_sha256": "7fe1486dca4da58412ec6180801fb521534c7adb5193d9a9ad0f0f049e226254",
+  "precision": "float64",
+  "history_observer": "Scoped ResidualTracker.evaluate wrapper; unchanged calls/formulas; separate from timing repeats",
+  "scope": "Only synthetic diagonal families; no financial data"
+}

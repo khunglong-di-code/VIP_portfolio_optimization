@@ -1,0 +1,13 @@
+problem_id,gamma_multiplier,iterations,stop_reason,exact_match
+linear_n10_k10_s11,0.05,2190,case_3_tolerance,True
+linear_n10_k10_s11,1,205,case_3_tolerance,True
+linear_n10_k10_s11,5,215,case_3_tolerance,True
+linear_n50_k10_s11,0.05,2207,case_3_tolerance,True
+linear_n50_k10_s11,1,150,case_3_tolerance,True
+linear_n50_k10_s11,5,175,case_3_tolerance,True
+l1_n10_k10_s11,0.05,2231,case_3_tolerance,True
+l1_n10_k10_s11,1,216,case_3_tolerance,True
+l1_n10_k10_s11,5,224,case_3_tolerance,True
+l1_n50_k10_s11,0.05,1944,case_3_tolerance,True
+l1_n50_k10_s11,1,140,case_3_tolerance,True
+l1_n50_k10_s11,5,170,case_3_tolerance,True

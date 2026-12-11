@@ -1,0 +1,35 @@
+{
+  "baseline_files": 27,
+  "preserved_files": [
+    ".gitignore",
+    "AGENTS.md",
+    "common_libs.py",
+    "FBM.py",
+    "IRFBSM.py",
+    "IRFBSM_relaxed_mu.py",
+    "MFBSM_Tseng.py",
+    "MFBSM_Tseng_LS.py",
+    "RMFBSM.py",
+    "SA_IFB.py",
+    "stopping_criteria.py",
+    "Data\\FF100_AVG_Value_Weighted_Returns_Monthly.xlsx",
+    "Data\\FF10_AVG_Value_Weighted_Returns_Monthly.xlsx",
+    "Data\\FF48_AVG_Value_Weighted_Returns_Monthly.xlsx",
+    "docs\\reviews\\stage_00.md",
+    "docs\\reviews\\stage_01.md",
+    "docs\\reviews\\stage_01_tests.txt",
+    "docs\\reviews\\stage_02.md",
+    "docs\\reviews\\stage_02_tests.txt",
+    "References\\2021_VIP_Cholamjiak_Relax_JSC.pdf",
+    "References\\DATN_NguyenTheSon.pdf",
+    "References\\SonNT_NCKH_B2026_V6.pdf",
+    "tests\\test_algorithms.py",
+    "tests\\test_irfbsm.py",
+    "tests\\test_stopping_criteria.py",
+    "tests\\fixtures\\stage_01_legacy.json"
+  ],
+  "changed_existing_files": [
+    "docs\\PROGRESS.md"
+  ],
+  "old_109_tests_preserved": true
+}

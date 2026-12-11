@@ -1,0 +1,12 @@
+{
+  "configurations": 748,
+  "final_residuals_rechecked": 748,
+  "postprocessing_n_B": 748,
+  "postprocessing_n_prox": 748,
+  "statuses": {
+    "case_3_tolerance": 628,
+    "max_iter": 120
+  },
+  "solver_hashes_unchanged": true,
+  "diagnostics_excluded_from_timing": true
+}

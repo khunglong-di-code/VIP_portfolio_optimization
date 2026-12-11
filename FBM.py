@@ -1,9 +1,9 @@
 import numpy as np
 import pandas as pd
-from common_libs import check_vector
+from common_libs import check_vector, checked_norm, validate_solver_inputs, SolverMonitor
 
 def fbm(x0, B, prox, gamma, max_iter=10000,
-        tol=1e-8, iter_list=(1, 10, 100, 1000, 10000)):
+        tol=1e-8, iter_list=(1, 10, 100, 1000, 10000), *, store_y=False, stopping=None):
     """
     FORWARD-BACKWARD METHOD (FBM)
 
@@ -30,13 +30,26 @@ def fbm(x0, B, prox, gamma, max_iter=10000,
 
     Output:
         dict gồm nghiệm, lịch sử lặp và residual.
+
+    Metadata đo wall time bằng perf_counter, không phải CPU time.
+    store_y=True lưu y_history; iter_list chọn iterate cần lưu.
+    gamma_used_history[k] là bước đang dùng; gamma_next_history[k] là bước kế.
+    stop_reason=step_tolerance chỉ xác nhận tiêu chuẩn dừng cũ.
+    stopping=None giữ hành vi cũ. Truyền StoppingCriteria để chọn case 1/2/3;
+    ngưỡng/dấu so sánh lấy từ cấu hình đó, không đổi tol mặc định API.
+    Với tùy chọn mới, converged chỉ True khi stop_met và r_vi đạt ngưỡng.
+    Lỗi số học/toán tử khi solve trả trạng thái computational_error; lỗi
+    validation đầu vào vẫn raise. Chi tiết phần dư/bộ đếm ở stage_02.md.
     """
+    validate_solver_inputs(max_iter, tol, store_y, gamma=gamma)
     
-    x = np.asarray(x0, dtype=float).reshape(-1).copy()
-    x = check_vector(x, x.shape, "x0")
+    x = check_vector(x0, None, "x0")
 
     if not np.isfinite(gamma) or gamma <= 0:
         raise ValueError("gamma phải là số dương hữu hạn.")
+
+    monitor = SolverMonitor(B, prox, x.shape, store_y, stopping=stopping)
+    B, prox = monitor.B, monitor.prox
 
     res = {0: x.copy()}
     residual_history = {0: np.nan}
@@ -45,32 +58,47 @@ def fbm(x0, B, prox, gamma, max_iter=10000,
     residual = float("inf")
     iterations = 0
 
-    for k in range(1, max_iter + 1):
+    try:
+        converged = monitor.check_initial(x)
+        if converged:
+            residual = None
+        for k in range(1, (0 if converged else max_iter) + 1):
+            gamma_used = gamma
 
-        Bx = check_vector(B(x), x.shape, "B(x)")
+            Bx = check_vector(B(x), x.shape, "B(x)")
 
-        x_new = check_vector(
-            prox(x - gamma * Bx, gamma),
-            x.shape,
-            "x_new"
-        )
+            x_new = check_vector(
+                prox(x - gamma * Bx, gamma),
+                x.shape,
+                "x_new"
+            )
 
-        residual = float(np.linalg.norm(x_new - x, ord=2))
-        residual_history[k] = residual
+            residual = float(checked_norm(x_new - x, ord=2))
+            residual_history[k] = residual
 
-        x = x_new.copy()
-        iterations = k
+            x = x_new.copy()
+            iterations = k
 
-        if k in iter_list:
-            res[k] = x.copy()
+            if k in iter_list:
+                res[k] = x.copy()
 
-        if residual <= tol:
-            converged = True
-            break
+            monitor.record(k, gamma_used, gamma, x_new, x=x, residual=residual)
 
+            if monitor.should_stop(residual, tol):
+                converged = True
+                break
+
+    except (ValueError, ArithmeticError, RuntimeError) as exc:
+        monitor.fail(exc)
+        converged = False
+        residual = None
+
+    monitor.finalize(x, residual)
+    converged = monitor.convergence(converged)
     res[iterations] = x.copy()
 
     return {
+        **monitor.finish(converged),
         "x": x.copy(),
         "iterations": iterations,
         "converged": converged,

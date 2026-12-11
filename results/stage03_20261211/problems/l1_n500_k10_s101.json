@@ -1,0 +1,16 @@
+{
+  "problem_id": "l1_n500_k10_s101",
+  "family": "l1",
+  "dimension": 500,
+  "condition": 10.0,
+  "seed": 101,
+  "L": 10.0,
+  "gamma_ref": 0.1,
+  "kkt_residual": 7.077671781985373e-16,
+  "prox_error": 1.1102230246251565e-16,
+  "reference_residual": 8.491573300505515e-16,
+  "gradient_relative_error": 2.1690586502796438e-10,
+  "lipschitz_test_ratio": 4.404924819757883,
+  "data_sha256": "b809a312e7dc6466addd5e6d3820563ab033a2c869dc91291d962d189c3a1f96",
+  "setup_wall_seconds": 0.0006992999988142401
+}

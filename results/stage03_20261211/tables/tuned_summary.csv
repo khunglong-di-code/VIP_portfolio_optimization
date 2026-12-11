@@ -1,0 +1,3 @@
+family,cases,paired_valid,excluded,cpu_valid_pairs,median_iteration_reduction_pct,median_wall_reduction_pct,median_cpu_reduction_pct,median_wall_speedup,median_cpu_speedup,iteration_win,iteration_tie,iteration_loss,wall_win,wall_tie,wall_loss
+l1,16,16,0,16,5.742308698260963,5.760222714200786,0.0,1.0611271903964083,1.0,14,1,1,10,4,2
+linear,16,16,0,16,5.402180512658061,5.710490139255577,0.0,1.060622607641542,1.0,14,0,2,9,7,0

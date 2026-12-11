@@ -1,0 +1,8 @@
+{
+  "experiments\\analyze_vi.py": "d2186d19c228bcbbe0609f0b86bbd2e80c5b34a452513347bfc007b08ef9527c",
+  "experiments\\benchmark_vi.py": "f926f66c63b1bda2ba1a93c0426f23b1414da7aad1e78abc7c5dae07c885a6a1",
+  "experiments\\synthetic_problems.py": "3fec30b37ba139bb3913b4e2c16f3e7639fd58fe370192c4f9bcf99d858b6179",
+  "experiments\\__init__.py": "17f38211d585f9acb45201f0becf619a91f74015a02a742581726782802992f9",
+  "configs\\stage_03.json": "7fe1486dca4da58412ec6180801fb521534c7adb5193d9a9ad0f0f049e226254",
+  "tests\\test_benchmark_vi.py": "7c47d18a338003765f8a77084274df1e872c8f82df5f6451d7b0f3e80e798947"
+}
