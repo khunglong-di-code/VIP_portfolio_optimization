@@ -1,0 +1,13 @@
+dataset,policy,cost_bps,ranking,msr,research_rank
+FF100,drop_missing_train,0,S-GMV > GMV > reference > IVP > EW,1.0870 > 1.0870 > 1.0676 > 1.0134 > 0.9816,3
+FF100,drop_missing_train,10,S-GMV > GMV > reference > IVP > EW,1.0797 > 1.0789 > 1.0587 > 1.0116 > 0.9799,3
+FF100,drop_missing_train,25,S-GMV > GMV > reference > IVP > EW,1.0688 > 1.0668 > 1.0452 > 1.0088 > 0.9774,3
+FF100,drop_missing_train,50,S-GMV > GMV > reference > IVP > EW,1.0505 > 1.0464 > 1.0225 > 1.0042 > 0.9733,3
+FF100,fill_zero,0,GMV > S-GMV > reference > IVP > EW,1.1059 > 1.1036 > 1.0579 > 1.0109 > 0.9787,3
+FF100,fill_zero,10,GMV > S-GMV > reference > IVP > EW,1.0979 > 1.0962 > 1.0491 > 1.0091 > 0.9771,3
+FF100,fill_zero,25,GMV > S-GMV > reference > IVP > EW,1.0857 > 1.0851 > 1.0358 > 1.0063 > 0.9746,3
+FF100,fill_zero,50,S-GMV > GMV > reference > IVP > EW,1.0665 > 1.0653 > 1.0134 > 1.0016 > 0.9705,3
+FF48,fill_zero,0,S-GMV > GMV > reference > IVP > EW,1.1006 > 1.0835 > 1.0218 > 0.9246 > 0.9017,3
+FF48,fill_zero,10,S-GMV > GMV > reference > IVP > EW,1.0937 > 1.0768 > 1.0135 > 0.9220 > 0.8993,3
+FF48,fill_zero,25,S-GMV > GMV > reference > IVP > EW,1.0834 > 1.0667 > 1.0009 > 0.9182 > 0.8957,3
+FF48,fill_zero,50,S-GMV > GMV > reference > IVP > EW,1.0661 > 1.0498 > 0.9799 > 0.9118 > 0.8896,3

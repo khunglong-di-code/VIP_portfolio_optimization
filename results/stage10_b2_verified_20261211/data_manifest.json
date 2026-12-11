@@ -1,0 +1,28 @@
+{
+  "FF48": {
+    "dataset": "FF48",
+    "path": "Data/FF48_AVG_Value_Weighted_Returns_Monthly.xlsx",
+    "sha256": "bb633ef38ef338e61fd9e7e9568cfad9bce8afe063592f932603b880785d2df4",
+    "n_assets": 48,
+    "first_month": "1926-07",
+    "last_month": "2026-09",
+    "n_months": 1203,
+    "unit_source": "percent",
+    "unit_used": "decimal (/100 once)",
+    "missing_policy": "fill_zero (approved 2026-12-11)",
+    "missing_cells_total": 2400
+  },
+  "FF100": {
+    "dataset": "FF100",
+    "path": "Data/FF100_AVG_Value_Weighted_Returns_Monthly.xlsx",
+    "sha256": "67bf0140eb77791a4b0ffede371070ebf083e090b3540af32c797943f6249bc4",
+    "n_assets": 100,
+    "first_month": "1926-07",
+    "last_month": "2026-09",
+    "n_months": 1203,
+    "unit_source": "percent",
+    "unit_used": "decimal (/100 once)",
+    "missing_policy": "fill_zero (approved 2026-12-11)",
+    "missing_cells_total": 1455
+  }
+}

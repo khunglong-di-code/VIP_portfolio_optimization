@@ -1,0 +1,10 @@
+{
+  "stage": "10-B2",
+  "status": "ok",
+  "brodie_windows": {
+    "FF48": 30,
+    "FF100": 30
+  },
+  "n_comparisons": 4,
+  "workers": 4
+}

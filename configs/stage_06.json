@@ -1,0 +1,132 @@
+{
+  "protocol_version": 1,
+  "blas_threads": 1,
+  "model": "Son (1.9) no-short: min ||R x - rho 1||^2/T + lambda_reg ||x||_1 s.t. sum x = 1, mean_returns x = rho, x >= 0",
+  "lambda_reg": 0.001,
+  "lambda_note": "Fixed; ||x||_1 = 1 on C so lambda_reg only adds a constant. No lambda grid (approved 2026-12-11).",
+  "missing_policy": "fill_zero",
+  "datasets": [
+    "FF48"
+  ],
+  "study_period": {
+    "first_train": "1971-07",
+    "last_test": "2006-06"
+  },
+  "algorithms": [
+    "FBM",
+    "Tseng",
+    "Tseng_LS",
+    "RFBSM",
+    "IRFBSM",
+    "IRFBSM_relaxed_mu"
+  ],
+  "steps": {
+    "FBM": {
+      "gamma_multiplier": 1.99,
+      "rule": "fixed, gamma < 2/L (B is 1/L-cocoercive)"
+    },
+    "Tseng": {
+      "gamma_multiplier": 0.99,
+      "rule": "fixed, gamma < 1/L"
+    },
+    "Tseng_LS": {
+      "gamma_multiplier": 5,
+      "rule": "line search trial sigma, reset each iteration"
+    },
+    "RFBSM": {
+      "gamma_multiplier": 1,
+      "rule": "adaptive gamma0, same as stage 3 main"
+    },
+    "IRFBSM": {
+      "gamma_multiplier": 1,
+      "rule": "adaptive gamma0, same as stage 3 main"
+    },
+    "IRFBSM_relaxed_mu": {
+      "gamma_multiplier": 1,
+      "rule": "adaptive gamma0, identical to IRFBSM except mu_k"
+    }
+  },
+  "irfbsm": {
+    "mu": 0.5,
+    "theta": 0.8,
+    "alpha": 0.1
+  },
+  "relaxed_mu": {
+    "c": 0.5,
+    "p": 1.1
+  },
+  "line_search": {
+    "mu": 0.9,
+    "beta": 0.5,
+    "max_backtracks": 60
+  },
+  "stopping_runs": [
+    {
+      "name": "case1_1e-5",
+      "case": 1,
+      "tol": 1e-05,
+      "strict": true,
+      "max_iter": 100000
+    },
+    {
+      "name": "case2_1e-5",
+      "case": 2,
+      "tol": 1e-05,
+      "strict": true,
+      "max_iter": 100000
+    },
+    {
+      "name": "case3_1e-5",
+      "case": 3,
+      "tol": 1e-05,
+      "strict": true,
+      "max_iter": 100000,
+      "primary": true
+    },
+    {
+      "name": "case3_1e-8",
+      "case": 3,
+      "tol": 1e-08,
+      "strict": true,
+      "max_iter": 100000
+    }
+  ],
+  "gamma_ref": "1/L",
+  "x0": "equal weights 1/N; x_minus1 = x0",
+  "timing_repeats": 3,
+  "active_threshold": 1e-05,
+  "scope": "Stage 6: FF48 only, W1-W30, 6 algorithms x 4 stop runs = 720 configurations. No FF100, FF10, SA-IFB.",
+  "stage": 6,
+  "rolling": {
+    "first_train": "1971-07",
+    "last_test": "2006-06",
+    "train_months": 60,
+    "test_months": 12,
+    "stride": 12,
+    "n_windows": 30
+  },
+  "official_rule": "status == stopped AND optimality_met (r_vi < tol of the run) AND feasible_met (r_feas < tol), evaluated on x_raw",
+  "return_convention": "returns_oos = R_test @ x_portfolio; monthly rebalancing to the same target weights (not buy-and-hold)",
+  "x_portfolio": "projection_C(x_raw) on the training window C; applied to all 6 algorithms",
+  "benchmark": "equal weights 1/N",
+  "windows": "all (W1-W30)",
+  "representative_windows": [
+    "W1",
+    "W15",
+    "W30"
+  ],
+  "representative_rule": "Chosen before running: first, middle, last window. History runs (record_history) use case3_1e-8; not timed for benchmark.",
+  "history_stop_run": "case3_1e-8",
+  "kkt_support_thresholds": [
+    1e-12,
+    1e-09,
+    1e-06,
+    1e-05
+  ],
+  "paired_rules": {
+    "reduction_pct": "100*(original-relaxed)/original",
+    "eligible": "both official on same window and stop run",
+    "iteration_tie": "equal iterations",
+    "time_tie_pct": 5.0
+  }
+}

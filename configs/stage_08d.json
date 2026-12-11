@@ -1,0 +1,5 @@
+{"stage": "8D", "run_id": "stage08d_sensitivity_20261211", "datasets": ["FF48", "FF100"],
+ "windows": ["W1", "W8", "W15", "W22", "W30"], "c": [0, 0.1, 0.5, 1, 2, 5], "p": [1.1, 1.5, 2, 3],
+ "fixed": {"mu": 0.5, "theta": 0.8, "alpha": 0.1, "gamma0": "1/L"}, "stop_run": "case3_1e-5", "max_iter": 100000,
+ "c0_note": "c=0 run once per window as IRFBSM (p irrelevant) and checked against stage 6/7 iterations",
+ "gamma_history_window": "W15", "official_config_kept": {"c": 0.5, "p": 1.1}, "timing": "not used (parallel)", "workers": 10}

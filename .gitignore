@@ -30,6 +30,8 @@ dist/
 .env.*
 !.env.example
 !.env.sample
+.git
+.github
 
 # Editor and operating system temporary files
 .idea/
@@ -39,3 +41,6 @@ dist/
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+report_assets/
+reference/

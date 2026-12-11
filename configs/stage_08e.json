@@ -1,0 +1,4 @@
+{"stage": "8E", "run_id": "stage08e_missing_costs_20261211", "datasets": ["FF48", "FF100"], "cost_bps": [0, 10, 25, 50],
+ "cost_model": "self-financing: r_net=(1-c*tau)(1+x.r)-1, tau=||x_t - w_drift||_1 full L1; no cost on initial purchase; c in decimal (1bps=1e-4)",
+ "missing_sensitivity": "FF100: drop assets with any missing cell in TRAIN window (train info only); missing test cells in kept universe recorded as 0 (fill-zero), counted",
+ "missing_solver": "independent reference solver (CLARABEL+SLSQP) and 4 benchmarks on reduced universe; rho recomputed on reduced universe"}

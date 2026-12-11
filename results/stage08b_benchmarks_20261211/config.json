@@ -1,0 +1,38 @@
+{
+  "stage": "8B",
+  "run_id": "stage08b_benchmarks_20261211",
+  "datasets": [
+    "FF48",
+    "FF100"
+  ],
+  "rolling": {
+    "first_train": "1971-07",
+    "last_test": "2006-06",
+    "train_months": 60,
+    "test_months": 12,
+    "stride": 12
+  },
+  "missing_policy": "fill_zero (approved 2026-12-11)",
+  "historical_runs": {
+    "FF48": "results/stage06_ff48_20261211",
+    "FF100": "results/stage07_ff100_20261211"
+  },
+  "stop_run": "case3_1e-5",
+  "reused": "reference target weights and 6-algorithm x_portfolio at case3_1e-5; no solver rerun",
+  "benchmarks": {
+    "EW": "x = 1/N",
+    "GMV": "min x' Sigma x, sum x = 1, x >= 0; Sigma = sample covariance ddof=1 from train; CLARABEL + SLSQP, chosen by KKT",
+    "IVP": "w_i = (1/std_i)/sum_j(1/std_j), std ddof=1 from train; error if std <= 1e-12 (no epsilon)",
+    "S-GMV": "GMV with Ledoit-Wolf (2004) Sigma = (1-delta) S + delta m I, S = Xc'Xc/T, delta estimated from train"
+  },
+  "no_target_return_constraint_for_benchmarks": true,
+  "rebalancing": "monthly to the same target weights within each 12-month test block",
+  "metrics": "portfolio_metrics.py (unchanged): 12*mean, sqrt(12)*std ddof1, m/sigma (no risk-free), wealth, active |x|>1e-5, HHI, target and trading turnover L1 full",
+  "code_files": [
+    "portfolio_metrics.py",
+    "experiments/financial_benchmarks.py",
+    "experiments/stage8b_benchmarks.py",
+    "experiments/portfolio_data.py",
+    "experiments/rolling_window.py"
+  ]
+}

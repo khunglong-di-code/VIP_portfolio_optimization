@@ -1,0 +1,7 @@
+{"stage": "8C", "run_id": "stage08c_tests_20261211", "datasets": ["FF48", "FF100"],
+ "comparisons": "research model (reference weights, case3_1e-5 problem) vs EW, GMV, IVP, S-GMV; returns from stage08b",
+ "H0": "msr_research = msr_benchmark (annualized m/sigma, no risk-free)", "H1": "two-sided, msr_research != msr_benchmark",
+ "main_method": "paired circular block bootstrap (Politis-Romano), same month indices for both series; centered two-sided p; percentile 95% CI",
+ "secondary_method": "Jobson-Korkie with Memmel (2003) correction, iid normal assumption",
+ "n_boot": 10000, "seed": 20261211, "alpha": 0.05, "main_block": 12, "block_lengths": [1, 3, 6, 12, 24],
+ "multiplicity": "Holm-Bonferroni over all 8 tests (also reported within dataset)"}

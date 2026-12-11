@@ -15,6 +15,25 @@ Các quyết định dưới đây áp dụng từ Giai đoạn 4 trở đi và 
 - Không xóa `SA_IFB.py`, không xóa hoặc vô hiệu hóa unit test SA-IFB; việc bảo toàn/kiểm tra mã lịch sử không phải đưa SA-IFB trở lại tập thực nghiệm mới. Các yêu cầu 7 thuật toán ở Giai đoạn 0–3 mô tả phạm vi lịch sử, không áp dụng cho Giai đoạn 4 trở đi.
 - Cấu hình khởi đầu được duyệt cho IRFBSM relaxed mu: `mu=0.5`, `theta=0.8`, `alpha=0.1`, `c=0.5`, `p=1.1`. Đây là ứng viên chọn từ VI tổng hợp, chưa khẳng định tối ưu hoặc vượt trội trên dữ liệu tài chính. Giữ quy ước k bắt đầu 1, `mu_k=c/(k+1)**p`; không tự đổi tham số để có kết quả đẹp. So sánh chính với IRFBSM gốc dùng cùng mu/theta/alpha/gamma0/khởi tạo/tiêu chuẩn dừng, trừ thành phần nới lỏng.
 - **Phê duyệt Giai đoạn 3 lần này không cho phép lập trình/chạy Giai đoạn 4.** Trước khi triển khai, phải trình và chờ người dùng duyệt mô hình danh mục, cách tách A/B và resolvent, gradient, ràng buộc, xử lý l1 hằng trên simplex không bán khống, chính sách missing FF100 và bộ giải tham chiếu độc lập. Không tự chọn mô hình hoặc làm sạch/điền/bỏ dữ liệu.
+- **Quyết định Giai đoạn 4 người dùng đã chốt (2026-12-11), thay thế các đề xuất mâu thuẫn ở mục 9; người dùng đã yêu cầu triển khai Giai đoạn 4:**
+  1. Mô hình: **không bán khống**, giữ đúng (1.9) của Sơn, C={sum(x)=1, mean_returns@x=rho, x>=0}. Không dùng mô hình cho bán khống. Vì ||x||_1=1 trên C, J_(gamma A)=projection_C; lambda_reg cố định, không grid lambda_reg như cơ chế tạo thưa; ghi rõ hạn chế trong báo cáo.
+  2. Missing FF100 (`Data/FF100_AVG_Value_Weighted_Returns_Monthly.xlsx`, 136 ô -99.99 trong 1971-07..2006-06 tại ME7 BM10, ME10 BM8, ME10 BM9, BIG HiBM): **điền 0** trước khi đổi sang decimal, giữ 100 tài sản, ghi số ô đã điền vào manifest; không sửa file gốc.
+  3. So sánh công bằng: mỗi thuật toán dùng cỡ bước lớn nhất lý thuyết cho phép (cặp IRFBSM gốc/relaxed mu vẫn cùng mu/theta/alpha/gamma0); đo objective gap/khoảng cách tới nghiệm tham chiếu độc lập và residual VIP/feasibility; báo cáo wall time và số vòng.
+- **Phê duyệt Giai đoạn 4 và quyết định Giai đoạn 5 (người dùng, 2026-12-11), thay thế chỉ dẫn mâu thuẫn ở mục 10:**
+  1. Chỉ dùng **FF48 và FF100**; bỏ FF10 khỏi mọi thực nghiệm mới (giữ kết quả lịch sử). Chỉ 6 thuật toán, không SA-IFB.
+  2. Giữ nguyên mô hình, splitting, projection, nghiệm tham chiếu (CLARABEL+SLSQP+KKT), điền 0 sentinel FF100 (ghi số ô theo cửa sổ), không grid lambda_reg, tham số 6 thuật toán như GĐ4 (IRFBSM/relaxed: mu=.5, theta=.8, alpha=.1, gamma_0=1/L; relaxed thêm c=.5, p=1.1).
+  3. Runner hỗ trợ Case 1/2/3 của Sơn; **Case 3 tol=1e-5 là tiêu chuẩn chính**, bổ sung Case 3 tol=1e-8; max_iter=100000. Case 2 dừng 0 vòng khi x0 khả thi: ghi nhận, không coi là tối ưu, không đổi x0.
+  4. Rolling: train 60, test 12, stride 12; dữ liệu 1971-07..2006-06; OOS 1976-07..2006-06; 30 cửa sổ/dataset. Không dùng dữ liệu test cho gradient, rho, L hoặc tham số. x0=1/N mỗi cửa sổ, mỗi thuật toán.
+  5. Lưu x_raw và x_portfolio=projection_C(x_raw) cho cả 6 thuật toán, kèm norm hiệu chỉnh, thời gian chiếu, phần dư trước/sau; không đổi trạng thái hội tụ của x_raw. Đánh giá tài chính chính thức chỉ cho lượt đạt kiểm tra tối ưu và khả thi; Case 1/2 dừng mà chưa tối ưu lưu riêng. returns_oos = R_test @ x_portfolio (tái cân bằng hàng tháng về cùng tỷ trọng, không phải buy-and-hold).
+  6. Metrics: mean tháng, 12*mean, sqrt(12)*std, mean/vol (Sơn), số active theo ngưỡng công bố, Herfindahl, wealth tích lũy, turnover mục tiêu và turnover giao dịch có trôi giá (tách riêng); chưa có chi phí giao dịch; benchmark 1/N.
+  7. GĐ5 chỉ chạy W1–W3 của FF48 và FF100 (tạo và kiểm thử đủ 30 cửa sổ). Không chạy 30 cửa sổ, không làm GĐ6.
+- **Phê duyệt Giai đoạn 5 và phạm vi Giai đoạn 6 (2026-12-11):** chỉ FF48, đủ W1–W30, 6 thuật toán × {Case1 1e-5, Case2 1e-5, Case3 1e-5 (chính), Case3 1e-8} = 720 cấu hình, 3 lần đo lấy trung vị; giữ nguyên cấu hình GĐ5; checkpoint/resume có kiểm tra hash; không chạy FF100/GĐ7 khi chưa duyệt.
+- **Phê duyệt Giai đoạn 6 và phạm vi Giai đoạn 7 (2026-12-11):** chỉ FF100, W1–W30, cùng giao thức/tham số GĐ6 (720 cấu hình), không tune trên FF100; giữ điền 0 sentinel, báo cáo ô điền theo cửa sổ/tài sản; không mặc định nghiệm duy nhất (rank<100), ưu tiên r_VIP, r_feas, objective gap, KKT, sai khác lợi suất trong mẫu; khoảng cách trọng số chỉ là chỉ tiêu phụ. Không chạy lại FF48.
+- **Kế hoạch Giai đoạn 8 bổ sung (chưa triển khai):** benchmark Global Minimum Variance (GMV), Inverse Volatility Portfolio (IVP), Shrinkage GMV (S-GMV) trên cả FF48 và FF100.
+- **Phê duyệt Giai đoạn 7 và quy định Giai đoạn 8 (2026-12-11):** chỉ FF48/FF100, 6 thuật toán, không FF10/SA-IFB; không đổi mô hình/công thức/tham số; tối đa 10 worker song song, BLAS/OpenMP 1 luồng mỗi worker; checkpoint/resume cho tác vụ dài; không ghi đè lịch sử; run mới ghi đúng giai đoạn trong metadata. Thứ tự 8A (SKIPPED: không đo lại timing FF100; timing FF100 chỉ tham khảo, chỉ tiêu chính là số vòng và số lần gọi B/prox) → 8B benchmark EW/GMV/IVP/S-GMV (Ledoit–Wolf, F=mI) không bán khống, không ràng buộc lợi suất mục tiêu, tái sử dụng trọng số GĐ6–7 → 8C kiểm định m/σ (paired block bootstrap; phải trình H0/H1, công thức, p-value, CI, multiplicity và chờ duyệt trước khi lập trình) → 8D độ nhạy c∈{0,.1,.5,1,2,5}, p∈{1.1,1.5,2,3} trên W1,W8,W15,W22,W30 (giữ c=.5,p=1.1 là chính thức) → 8E độ nhạy loại tài sản thiếu FF100 (universe chỉ từ train) và phí 0/10/25/50 bps trên trading turnover L1 → tổng hợp. Mỗi phần chờ duyệt riêng; tóm tắt chat ≤15 dòng.
+- **Phê duyệt 8B (2026-12-11):** người dùng duyệt 8B và yêu cầu trình phương pháp 8C rồi triển khai luôn 8C, 8D, 8E và tổng hợp GĐ8 trong cùng lượt; không làm GĐ9 khi chưa được yêu cầu.
+- **Phê duyệt có điều kiện GĐ8 và phạm vi GĐ9 (2026-12-11):** chấp nhận 8A skip, benchmark EW/GMV/IVP/S-GMV, bootstrap khối tròn ghép cặp + JK–Memmel, cửa sổ W1/W8/W15/W22/W30, fill-zero chính thức, phương án loại thiếu train + điền 0 test cho độ nhạy, c=.5/p=1.1 chính thức. GĐ9 theo thứ tự 9A rà soát → 9B report_assets (bảng LaTeX, hình PDF/PNG) → 9C nội dung chương → 9D kết luận/hạn chế → 9E bàn giao; mỗi phần chờ duyệt; không chạy lại thực nghiệm lớn; không dùng timing FF100 làm bằng chứng; không viết thuật toán cải tiến nhanh nhất hay đã chứng minh hội tụ.
+- **Phê duyệt GĐ8 và 9A (2026-12-11):** duyệt kèm đính chính 9A. 9B: chuẩn hóa bảng/hình vào `report_assets/` (tables/figures main+appendix, summaries, manifest), tên hiển thị FBM, MFBSM-Tseng, MFBSM-Tseng-LS, RFBSM, IRFBSM, IRFBSM cải tiến; không chạy solver, không viết chương; dừng chờ duyệt trước 9C.
 - Lượt điều chỉnh này chỉ sửa `AGENTS.md`, `docs/PROGRESS.md` và trình phương án trực tiếp trong chat. Không chạy lại Giai đoạn 3, rolling window hoặc backtest; không sửa thuật toán, test hay output đã duyệt.
 
 ## 2. Quy tắc phê duyệt bắt buộc (ưu tiên cao nhất)
@@ -152,11 +171,11 @@ Chưa chạy rolling portfolio. Xây dựng ít nhất hai bài toán kiểm th�
 
 ## 9. Giai đoạn 4 — Dữ liệu tài chính, mô hình và nghiệm tham chiếu
 
-**Cổng duyệt bổ sung:** hiện chỉ chuẩn bị phương án, chưa được lập trình/chạy mô hình. Chỉ triển khai sau khi người dùng duyệt rõ mô hình, chính sách dữ liệu và kiểm chứng tham chiếu. Áp dụng tập 6 thuật toán và cấu hình ứng viên ở mục 1.
+**Cổng duyệt bổ sung:** đã được người dùng chốt mô hình, chính sách dữ liệu và kiểm chứng tham chiếu (mục 1) và yêu cầu triển khai ngày 2026-12-11. Áp dụng tập 6 thuật toán và cấu hình ứng viên ở mục 1.
 
 ### Data
 
-Dùng file thực có trong `Data/`, không tải mới khi chưa được duyệt. Xác minh dữ liệu lợi suất tháng value-weighted, đổi % sang decimal đúng một lần nếu cần; không điền sentinel/missing thành 0. Kiểm tra ngày, thứ tự, cột tài sản, tháng thiếu, duplicate; báo lỗi hoặc dùng chính sách xử lý được duyệt. Không sửa file gốc. Lưu manifest/hash dữ liệu, khoảng thời gian và quy tắc làm sạch.
+Dùng file thực có trong `Data/`, không tải mới khi chưa được duyệt. Xác minh dữ liệu lợi suất tháng value-weighted, đổi % sang decimal đúng một lần nếu cần; sentinel/missing (-99.99, -999, NaN) được **điền 0 theo quyết định đã duyệt** (mục 1) và ghi vào manifest. Kiểm tra ngày, thứ tự, cột tài sản, tháng thiếu, duplicate; báo lỗi hoặc dùng chính sách xử lý được duyệt. Không sửa file gốc. Lưu manifest/hash dữ liệu, khoảng thời gian và quy tắc làm sạch.
 
 ### Mô hình đề xuất để duyệt
 
@@ -179,7 +198,7 @@ A = subdiff(lambda_reg*||x||_1 + indicator_C)
 
 **Nghiệm thu:** model và splitting được duyệt, gradient/prox được kiểm tra, nghiệm tham chiếu khả dụng, dữ liệu sạch có manifest. DỪNG.
 
-## 10. Giai đoạn 5 — Rolling window và pilot FF10
+## 10. Giai đoạn 5 — Rolling window và pilot W1–W3 (FF48, FF100; xem quyết định mục 1)
 
 Kế thừa Sơn: training 60 tháng, test 12 tháng, stride 12 tháng; tái tối ưu cuối tháng 6. Mục tiêu OOS tái lập 07/1976–06/2006 (30 cửa sổ), cần dữ liệu 07/1971–06/2006. Tài liệu Sơn mô tả dữ liệu 1976–2006 nhưng bảng bắt đầu OOS 1976; ghi rõ cách xử lý nếu dữ liệu không đủ, không tạo tháng giả. FF10 là pilot bổ sung, không phải dataset được báo cáo trong đồ án Sơn.
 
@@ -215,6 +234,8 @@ Lặp lại đúng giao thức FF48 đã duyệt trên FF100 với tập 6 thu�
 **Nghiệm thu:** cùng schema với FF48, bảng và đồ thị có thể so sánh, báo cáo thất bại và giới hạn. DỪNG.
 
 ## 13. Giai đoạn 8 — Độ nhạy và kiểm định thống kê
+
+- Bổ sung benchmark tài chính GMV, IVP, S-GMV trên FF48 và FF100 (quyết định người dùng 2026-12-11); công thức/ước lượng shrinkage cần trình duyệt trước khi chạy.
 
 Chỉ dùng tập 6 thuật toán đã duyệt cho mọi thí nghiệm/bảng/hình mới, không đưa SA-IFB trở lại. Giữ nguyên kết quả lịch sử có SA-IFB.
 

@@ -1,0 +1,10 @@
+{
+  "stage": "8E",
+  "complete": true,
+  "cost_bps": [
+    0,
+    10,
+    25,
+    50
+  ]
+}

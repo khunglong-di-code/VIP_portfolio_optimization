@@ -1,0 +1,42 @@
+{
+  "stage": "8B",
+  "run_id": "stage08b_benchmarks_20261211",
+  "python": "3.12.3",
+  "numpy": "2.5.5",
+  "config_sha256": "2fb3dfc71fdc23d92c4f1ca8dd212caaab44e4bb1dfe748900a824e6f0c7b8ce",
+  "code_sha256": {
+    "portfolio_metrics.py": "b9e42e0627b72781835ea70d5f7f21e78faddd7ad5b0aac46e8f2580974473b7",
+    "experiments/financial_benchmarks.py": "7122fe1f02b0b8cd8389fea005802e799c8445cfe4b5182e7a1cfd3930efe31b",
+    "experiments/stage8b_benchmarks.py": "0996bdbb7ae2422433f2c67f19b18b6f72c0b0984989efa2377843ecb33741ca",
+    "experiments/portfolio_data.py": "7ce97572ef6ad217ecc77ed7267b78f1000cdc6ef81c052ac18b777d61b305a8",
+    "experiments/rolling_window.py": "2805ff898c017d86cbdecafeba57b853a9cf64398676b25a2e80d464d80798e9"
+  },
+  "data": {
+    "FF48": {
+      "dataset": "FF48",
+      "path": "Data/FF48_AVG_Value_Weighted_Returns_Monthly.xlsx",
+      "sha256": "bb633ef38ef338e61fd9e7e9568cfad9bce8afe063592f932603b880785d2df4",
+      "n_assets": 48,
+      "first_month": "1926-07",
+      "last_month": "2026-09",
+      "n_months": 1203,
+      "unit_source": "percent",
+      "unit_used": "decimal (/100 once)",
+      "missing_policy": "fill_zero (approved 2026-12-11)",
+      "missing_cells_total": 2400
+    },
+    "FF100": {
+      "dataset": "FF100",
+      "path": "Data/FF100_AVG_Value_Weighted_Returns_Monthly.xlsx",
+      "sha256": "67bf0140eb77791a4b0ffede371070ebf083e090b3540af32c797943f6249bc4",
+      "n_assets": 100,
+      "first_month": "1926-07",
+      "last_month": "2026-09",
+      "n_months": 1203,
+      "unit_source": "percent",
+      "unit_used": "decimal (/100 once)",
+      "missing_policy": "fill_zero (approved 2026-12-11)",
+      "missing_cells_total": 1455
+    }
+  }
+}

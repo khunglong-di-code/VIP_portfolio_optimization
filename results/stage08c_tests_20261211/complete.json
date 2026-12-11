@@ -1,0 +1,7 @@
+{
+  "stage": "8C",
+  "complete": true,
+  "n_tests": 8,
+  "n_boot": 10000,
+  "seed": 20261211
+}

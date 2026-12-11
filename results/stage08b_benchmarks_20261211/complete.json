@@ -1,0 +1,9 @@
+{
+  "stage": "8B",
+  "complete": true,
+  "windows_per_dataset": 30,
+  "datasets": [
+    "FF48",
+    "FF100"
+  ]
+}
