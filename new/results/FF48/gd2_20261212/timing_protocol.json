@@ -1,0 +1,17 @@
+{
+  "measure": "median of 3 x time.process_time inside solver (loop + stopping checks + final diagnostics)",
+  "wall": "perf_counter, same scope (reported, not used for conclusions)",
+  "workers": 4,
+  "affinity": "one worker per P-core CPU [0, 2, 4, 6] (i5-12500H, 4.5 GHz max); HT siblings not pinned",
+  "blas_threads": 1,
+  "concurrent": "4 workers ran concurrently: shared L3/memory bandwidth and turbo may vary",
+  "excluded": [
+    "data loading",
+    "reference solver",
+    "projection of x_raw",
+    "Brodie/Naive",
+    "history run",
+    "plotting"
+  ],
+  "brodie": "process_time around brodie_wpos (LARS breakpoints; not comparable with iterations)"
+}

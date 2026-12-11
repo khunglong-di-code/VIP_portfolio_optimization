@@ -1,0 +1,17 @@
+[1/8] done FF48_vip_IRFBSM_relaxed_mu_vs_Naive
+[2/8] done FF48_vip_IRFBSM_relaxed_mu_vs_Brodie
+[3/8] done FF48_successive_IRFBSM_relaxed_mu_vs_Naive
+[4/8] done FF48_successive_IRFBSM_relaxed_mu_vs_Brodie
+[5/8] done FF100_successive_IRFBSM_relaxed_mu_vs_Brodie
+[6/8] done FF100_successive_IRFBSM_relaxed_mu_vs_Naive
+[7/8] done FF100_vip_IRFBSM_relaxed_mu_vs_Brodie
+[8/8] done FF100_vip_IRFBSM_relaxed_mu_vs_Naive
+                                            key  sharpe_a  sharpe_b     delta    p_lw  block_length lw_status      corr
+0   FF48_successive_IRFBSM_relaxed_mu_vs_Brodie  1.024150  1.024205 -0.000055  0.9370            10        ok  0.999993
+1    FF48_successive_IRFBSM_relaxed_mu_vs_Naive  1.024150  0.915859  0.108291  0.3644             4        ok  0.827608
+2          FF48_vip_IRFBSM_relaxed_mu_vs_Brodie  1.024134  1.024205 -0.000071  0.8532             8        ok  0.999998
+3           FF48_vip_IRFBSM_relaxed_mu_vs_Naive  1.024134  0.915859  0.108275  0.3644             4        ok  0.827338
+4  FF100_successive_IRFBSM_relaxed_mu_vs_Brodie  1.068431  1.066882  0.001550  0.4864             8        ok  0.999954
+5   FF100_successive_IRFBSM_relaxed_mu_vs_Naive  1.068431  0.985189  0.083242  0.3042            10        ok  0.922964
+6         FF100_vip_IRFBSM_relaxed_mu_vs_Brodie  1.067528  1.066882  0.000646  0.6190             8        ok  0.999983
+7          FF100_vip_IRFBSM_relaxed_mu_vs_Naive  1.067528  0.985189  0.082338  0.3090            10        ok  0.922509

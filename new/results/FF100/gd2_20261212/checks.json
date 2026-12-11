@@ -1,0 +1,31 @@
+{
+  "months_ok": {
+    "Brodie|lars_exact": true,
+    "FBM|successive": true,
+    "FBM|vip": true,
+    "IRFBSM|successive": true,
+    "IRFBSM|vip": true,
+    "IRFBSM_relaxed_mu|successive": true,
+    "IRFBSM_relaxed_mu|vip": true,
+    "Naive|none": true,
+    "RFBSM|successive": true,
+    "RFBSM|vip": true,
+    "Reference|ref": true,
+    "Tseng|successive": true,
+    "Tseng|vip": true,
+    "Tseng_LS|successive": true,
+    "Tseng_LS|vip": true
+  },
+  "unique_run_keys": true,
+  "n_runs": 390,
+  "n_solver_runs": 360,
+  "leak_full_W30": {
+    "window_id": "W30",
+    "identical_weights": true,
+    "compared": [
+      "IRFBSM_relaxed_mu|successive",
+      "IRFBSM_relaxed_mu|vip",
+      "Brodie|lars_exact"
+    ]
+  }
+}

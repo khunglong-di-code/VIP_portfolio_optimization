@@ -1,0 +1,16 @@
+{
+  "measure": "median of 3 x time.process_time inside solver (SolverMonitor: loop + stopping checks + final diagnostics)",
+  "wall": "perf_counter, same scope",
+  "workers": 1,
+  "affinity": "CPU 0 (P-core, 4.5 GHz)",
+  "blas_threads": 1,
+  "excluded": [
+    "data loading",
+    "reference solver",
+    "projection of x_raw",
+    "history run",
+    "plotting"
+  ],
+  "brodie": "process_time around brodie_wpos (LARS breakpoints, not iterations)",
+  "cpu": "x86_64"
+}

@@ -1,0 +1,68 @@
+........................................................................................................................................................../home/quangminh/Documents/code/Python/VIP_portfolio_optimization/tests/test_stage9b.py:90: ResourceWarning: unclosed file <_io.BufferedReader name='/home/quangminh/Documents/code/Python/VIP_portfolio_optimization/report_assets/figures/chapter3/F04_hoi_tu_FF48_W30.png'>
+  self.assertGreaterEqual(round(Image.open(f).info["dpi"][0]), 300, f.name)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/quangminh/Documents/code/Python/VIP_portfolio_optimization/tests/test_stage9b.py:90: ResourceWarning: unclosed file <_io.BufferedReader name='/home/quangminh/Documents/code/Python/VIP_portfolio_optimization/report_assets/figures/chapter3/F04_hoi_tu_W30.png'>
+  self.assertGreaterEqual(round(Image.open(f).info["dpi"][0]), 300, f.name)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/quangminh/Documents/code/Python/VIP_portfolio_optimization/tests/test_stage9b.py:90: ResourceWarning: unclosed file <_io.BufferedReader name='/home/quangminh/Documents/code/Python/VIP_portfolio_optimization/report_assets/figures/chapter3/F08_wealth.png'>
+  self.assertGreaterEqual(round(Image.open(f).info["dpi"][0]), 300, f.name)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/quangminh/Documents/code/Python/VIP_portfolio_optimization/tests/test_stage9b.py:90: ResourceWarning: unclosed file <_io.BufferedReader name='/home/quangminh/Documents/code/Python/VIP_portfolio_optimization/report_assets/figures/chapter3/F02_so_vong_FF48.png'>
+  self.assertGreaterEqual(round(Image.open(f).info["dpi"][0]), 300, f.name)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/quangminh/Documents/code/Python/VIP_portfolio_optimization/tests/test_stage9b.py:90: ResourceWarning: unclosed file <_io.BufferedReader name='/home/quangminh/Documents/code/Python/VIP_portfolio_optimization/report_assets/figures/chapter3/F03_so_vong_FF100.png'>
+  self.assertGreaterEqual(round(Image.open(f).info["dpi"][0]), 300, f.name)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/quangminh/Documents/code/Python/VIP_portfolio_optimization/tests/test_stage9b.py:90: ResourceWarning: unclosed file <_io.BufferedReader name='/home/quangminh/Documents/code/Python/VIP_portfolio_optimization/report_assets/figures/chapter3/F12_chinh_sach_du_lieu_thieu.png'>
+  self.assertGreaterEqual(round(Image.open(f).info["dpi"][0]), 300, f.name)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/quangminh/Documents/code/Python/VIP_portfolio_optimization/tests/test_stage9b.py:90: ResourceWarning: unclosed file <_io.BufferedReader name='/home/quangminh/Documents/code/Python/VIP_portfolio_optimization/report_assets/figures/appendix/PH03_wealth_rong.png'>
+  self.assertGreaterEqual(round(Image.open(f).info["dpi"][0]), 300, f.name)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/quangminh/Documents/code/Python/VIP_portfolio_optimization/tests/test_stage9b.py:90: ResourceWarning: unclosed file <_io.BufferedReader name='/home/quangminh/Documents/code/Python/VIP_portfolio_optimization/report_assets/figures/appendix/PH02_do_dai_khoi.png'>
+  self.assertGreaterEqual(round(Image.open(f).info["dpi"][0]), 300, f.name)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/quangminh/Documents/code/Python/VIP_portfolio_optimization/tests/test_stage9b.py:90: ResourceWarning: unclosed file <_io.BufferedReader name='/home/quangminh/Documents/code/Python/VIP_portfolio_optimization/report_assets/figures/appendix/PH01_phan_du_danh_muc.png'>
+  self.assertGreaterEqual(round(Image.open(f).info["dpi"][0]), 300, f.name)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/quangminh/Documents/code/Python/VIP_portfolio_optimization/tests/test_stage9b.py:90: ResourceWarning: unclosed file <_io.BufferedReader name='/home/quangminh/Documents/code/Python/VIP_portfolio_optimization/report_assets/figures/main/H09_risk_return.png'>
+  self.assertGreaterEqual(round(Image.open(f).info["dpi"][0]), 300, f.name)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/quangminh/Documents/code/Python/VIP_portfolio_optimization/tests/test_stage9b.py:90: ResourceWarning: unclosed file <_io.BufferedReader name='/home/quangminh/Documents/code/Python/VIP_portfolio_optimization/report_assets/figures/main/H02_so_vong_FF48.png'>
+  self.assertGreaterEqual(round(Image.open(f).info["dpi"][0]), 300, f.name)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/quangminh/Documents/code/Python/VIP_portfolio_optimization/tests/test_stage9b.py:90: ResourceWarning: unclosed file <_io.BufferedReader name='/home/quangminh/Documents/code/Python/VIP_portfolio_optimization/report_assets/figures/main/H06_lich_su_gamma.png'>
+  self.assertGreaterEqual(round(Image.open(f).info["dpi"][0]), 300, f.name)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/quangminh/Documents/code/Python/VIP_portfolio_optimization/tests/test_stage9b.py:90: ResourceWarning: unclosed file <_io.BufferedReader name='/home/quangminh/Documents/code/Python/VIP_portfolio_optimization/report_assets/figures/main/H03_so_vong_FF100.png'>
+  self.assertGreaterEqual(round(Image.open(f).info["dpi"][0]), 300, f.name)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/quangminh/Documents/code/Python/VIP_portfolio_optimization/tests/test_stage9b.py:90: ResourceWarning: unclosed file <_io.BufferedReader name='/home/quangminh/Documents/code/Python/VIP_portfolio_optimization/report_assets/figures/main/H12_chinh_sach_du_lieu_thieu.png'>
+  self.assertGreaterEqual(round(Image.open(f).info["dpi"][0]), 300, f.name)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/quangminh/Documents/code/Python/VIP_portfolio_optimization/tests/test_stage9b.py:90: ResourceWarning: unclosed file <_io.BufferedReader name='/home/quangminh/Documents/code/Python/VIP_portfolio_optimization/report_assets/figures/main/H11_chi_phi_giao_dich.png'>
+  self.assertGreaterEqual(round(Image.open(f).info["dpi"][0]), 300, f.name)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/quangminh/Documents/code/Python/VIP_portfolio_optimization/tests/test_stage9b.py:90: ResourceWarning: unclosed file <_io.BufferedReader name='/home/quangminh/Documents/code/Python/VIP_portfolio_optimization/report_assets/figures/main/H10_CI_chenh_lech_m_sigma.png'>
+  self.assertGreaterEqual(round(Image.open(f).info["dpi"][0]), 300, f.name)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/quangminh/Documents/code/Python/VIP_portfolio_optimization/tests/test_stage9b.py:90: ResourceWarning: unclosed file <_io.BufferedReader name='/home/quangminh/Documents/code/Python/VIP_portfolio_optimization/report_assets/figures/main/H01_phan_du_vi_du_so.png'>
+  self.assertGreaterEqual(round(Image.open(f).info["dpi"][0]), 300, f.name)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/quangminh/Documents/code/Python/VIP_portfolio_optimization/tests/test_stage9b.py:90: ResourceWarning: unclosed file <_io.BufferedReader name='/home/quangminh/Documents/code/Python/VIP_portfolio_optimization/report_assets/figures/main/H08_wealth.png'>
+  self.assertGreaterEqual(round(Image.open(f).info["dpi"][0]), 300, f.name)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/quangminh/Documents/code/Python/VIP_portfolio_optimization/tests/test_stage9b.py:90: ResourceWarning: unclosed file <_io.BufferedReader name='/home/quangminh/Documents/code/Python/VIP_portfolio_optimization/report_assets/figures/main/H07_heatmap_c_p.png'>
+  self.assertGreaterEqual(round(Image.open(f).info["dpi"][0]), 300, f.name)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/quangminh/Documents/code/Python/VIP_portfolio_optimization/tests/test_stage9b.py:90: ResourceWarning: unclosed file <_io.BufferedReader name='/home/quangminh/Documents/code/Python/VIP_portfolio_optimization/report_assets/figures/main/H04_giam_vong_FF48.png'>
+  self.assertGreaterEqual(round(Image.open(f).info["dpi"][0]), 300, f.name)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/quangminh/Documents/code/Python/VIP_portfolio_optimization/tests/test_stage9b.py:90: ResourceWarning: unclosed file <_io.BufferedReader name='/home/quangminh/Documents/code/Python/VIP_portfolio_optimization/report_assets/figures/main/H05_giam_vong_FF100.png'>
+  self.assertGreaterEqual(round(Image.open(f).info["dpi"][0]), 300, f.name)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.........................................
+----------------------------------------------------------------------
+Ran 195 tests in 10.548s
+
+OK

@@ -1,0 +1,46 @@
+{
+  "FF48": {
+    "n_solver_runs": 360,
+    "N_range": [
+      48,
+      48
+    ],
+    "rank_range": [
+      48,
+      48
+    ],
+    "full_rank_windows": 30,
+    "ref_kkt_max": 3.024218243106559e-10,
+    "ref_agreement_max": 6.414054509740197e-09,
+    "brodie_kkt_pass": 30,
+    "brodie_kkt_max": 1.8688774529665442e-10,
+    "leak_structural_all": true,
+    "mean_active": {
+      "Brodie": 8.333333333333334,
+      "IRFBSM": 8.333333333333334,
+      "IRFBSM_relaxed_mu": 8.333333333333334
+    }
+  },
+  "FF100": {
+    "n_solver_runs": 360,
+    "N_range": [
+      96,
+      100
+    ],
+    "rank_range": [
+      60,
+      60
+    ],
+    "full_rank_windows": 0,
+    "ref_kkt_max": 8.989250949493514e-11,
+    "ref_agreement_max": 6.358585089016877e-09,
+    "brodie_kkt_pass": 30,
+    "brodie_kkt_max": 1.8724331887504803e-09,
+    "leak_structural_all": true,
+    "mean_active": {
+      "Brodie": 7.6,
+      "IRFBSM": 7.766666666666667,
+      "IRFBSM_relaxed_mu": 7.766666666666667
+    }
+  }
+}

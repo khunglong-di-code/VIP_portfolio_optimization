@@ -1,0 +1,13 @@
+{
+  "fingerprint": {
+    "experiment": "89bd3c5e84037c36e9f5d9d7ecd435efda1dad50f8628a15b9a144a4e6742a24",
+    "gd3": "66364c121f41fb2174a711b06e973829c52dfa73e777a6df9c30ff4d4bfa4c8f",
+    "code": {
+      "run_sensitivity.py": "017fc002df13a01751f19cf5e5d7c7ac3295fb74f8b55e5f23f18725b0e6b073",
+      "portfolio.py": "f8c6e66305852579090bb7bc9be3d4198d47c8da062a8f6f75c3e39d55ab4914",
+      "rolling.py": "68208bef6c7919927148333c7323135a795db9eb9ebc0bc7a7d3991eb3896138",
+      "IRFBSM_relaxed_mu.py": "8eb14e993a2e54b6f112ed9d5ebe73fba3c7e2aa199cff0415b94f3217088952"
+    }
+  },
+  "source_run": "gd2_20261212"
+}

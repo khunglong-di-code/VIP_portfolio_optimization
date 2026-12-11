@@ -1,0 +1,27 @@
+[20/420] done (20s)
+[40/420] done (57s)
+[60/420] done (104s)
+[80/420] done (123s)
+[100/420] done (158s)
+[120/420] done (204s)
+[140/420] done (257s)
+[160/420] done (308s)
+[180/420] done (359s)
+[200/420] done (414s)
+[220/420] done (439s)
+[240/420] done (445s)
+[260/420] done (464s)
+[280/420] done (474s)
+[300/420] done (481s)
+[320/420] done (498s)
+[340/420] done (514s)
+[360/420] done (532s)
+[380/420] done (551s)
+[400/420] done (568s)
+[420/420] done (587s)
+{
+  "FF48_c0_p1.1_iterations_equal_gd2_IRFBSM": true,
+  "FF48_c0.5_p1.1_iterations_equal_gd2_IRFBSM_relaxed_mu": true,
+  "FF100_c0_p1.1_iterations_equal_gd2_IRFBSM": true,
+  "FF100_c0.5_p1.1_iterations_equal_gd2_IRFBSM_relaxed_mu": true
+}

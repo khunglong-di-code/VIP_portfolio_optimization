@@ -1,0 +1,21 @@
+{
+  "stage": "new-GD1-pilot",
+  "run_id": "pilot_W01_20261212",
+  "status": "complete",
+  "config_sha256": "89bd3c5e84037c36e9f5d9d7ecd435efda1dad50f8628a15b9a144a4e6742a24",
+  "code_sha256": {
+    "new/src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "new/src/build_input_manifest.py": "92f88f6edef59bdd817fc1aab7957964f89343894c63776de5c0828f7a15c9da",
+    "new/src/metrics.py": "2e2d8b0e93faa18a101b05b35d2b69a134e74a6e10522dfa7d9e40acc5537c42",
+    "new/src/pilot.py": "b0df2e1ba735f8215ff31527b75e2df838de44822b5df679ea15e3064023ab79",
+    "new/src/portfolio.py": "f8c6e66305852579090bb7bc9be3d4198d47c8da062a8f6f75c3e39d55ab4914",
+    "new/src/rolling.py": "68208bef6c7919927148333c7323135a795db9eb9ebc0bc7a7d3991eb3896138"
+  },
+  "data_sha256": {
+    "FF48": "bb633ef38ef338e61fd9e7e9568cfad9bce8afe063592f932603b880785d2df4",
+    "FF100": "67bf0140eb77791a4b0ffede371070ebf083e090b3540af32c797943f6249bc4"
+  },
+  "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "numpy": "2.5.5"
+}

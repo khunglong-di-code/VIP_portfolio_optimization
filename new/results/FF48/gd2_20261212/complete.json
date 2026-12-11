@@ -1,0 +1,38 @@
+{
+  "stage": "new-GD2",
+  "run_id": "gd2_20261212",
+  "dataset": "FF48",
+  "status": "complete",
+  "fingerprint": {
+    "config_sha256": "89bd3c5e84037c36e9f5d9d7ecd435efda1dad50f8628a15b9a144a4e6742a24",
+    "data_sha256": {
+      "FF48": "bb633ef38ef338e61fd9e7e9568cfad9bce8afe063592f932603b880785d2df4",
+      "FF100": "67bf0140eb77791a4b0ffede371070ebf083e090b3540af32c797943f6249bc4"
+    },
+    "code_sha256": {
+      "new/src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "new/src/build_input_manifest.py": "92f88f6edef59bdd817fc1aab7957964f89343894c63776de5c0828f7a15c9da",
+      "new/src/metrics.py": "2e2d8b0e93faa18a101b05b35d2b69a134e74a6e10522dfa7d9e40acc5537c42",
+      "new/src/pilot.py": "b0df2e1ba735f8215ff31527b75e2df838de44822b5df679ea15e3064023ab79",
+      "new/src/portfolio.py": "f8c6e66305852579090bb7bc9be3d4198d47c8da062a8f6f75c3e39d55ab4914",
+      "new/src/rolling.py": "68208bef6c7919927148333c7323135a795db9eb9ebc0bc7a7d3991eb3896138",
+      "new/src/run_main.py": "957508d032d20427e92ae96ee19968b604a01ce9a61bc314d1c92640957bcbba",
+      "FBM.py": "5eb0f741f261fb92facd7286245f047888dfb468b0913bce7ae2126abf60e27d",
+      "MFBSM_Tseng.py": "092c7d794980803951ec810dd39bed2e134822bb51c573b965f4be1ed127b16e",
+      "MFBSM_Tseng_LS.py": "91119936dd6528c5a7795457d09665629c0884b53e7a74b5985cb12d0028c250",
+      "RMFBSM.py": "0cd888678f8d40e6ced39d16ac2dfdc7784d147815524d2e7ce9189745083484",
+      "IRFBSM.py": "12c24208bf3c39eddf5cc5b505d7574320c58062821c91f047b2ff6828fb35dc",
+      "IRFBSM_relaxed_mu.py": "8eb14e993a2e54b6f112ed9d5ebe73fba3c7e2aa199cff0415b94f3217088952",
+      "common_libs.py": "75e7273898714d097c4537c10c00f9d48707357309ef0cb30a367d6b4c74b98d",
+      "stopping_criteria.py": "c62d0e968126b3b2a68373e7520879f918de77f42c5feb169b28cf967c75fb64",
+      "portfolio_model.py": "c82be41c1b92cd61f670b12a804f3b902dc387b19f1fccb76911a6608bd1c7e5",
+      "experiments/portfolio_data.py": "7ce97572ef6ad217ecc77ed7267b78f1000cdc6ef81c052ac18b777d61b305a8",
+      "experiments/rolling_window.py": "2805ff898c017d86cbdecafeba57b853a9cf64398676b25a2e80d464d80798e9",
+      "experiments/reference_solver.py": "685b5d009a71a1b061d27d68956fc30557845ba0ef0d4fffebd620ac379be9d0",
+      "experiments/brodie_lars.py": "613bf1b4f427e3fe7d389dc9fd9f16d63b4d5a6def620f44e23e4ee41637e4b8",
+      "experiments/benchmark_vi.py": "f926f66c63b1bda2ba1a93c0426f23b1414da7aad1e78abc7c5dae07c885a6a1"
+    }
+  },
+  "finished": "2026-12-12T02:18:38",
+  "elapsed_seconds": 773.8288224180033
+}

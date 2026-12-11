@@ -1,0 +1,435 @@
+{
+  "FF48": {
+    "c0": [
+      {
+        "stop_id": "successive",
+        "iterations_irfbsm": 2555,
+        "iterations_c0": 2555,
+        "identical_iterates": true,
+        "identical_gamma": true,
+        "n_compared": 2556
+      },
+      {
+        "stop_id": "vip",
+        "iterations_irfbsm": 3019,
+        "iterations_c0": 3019,
+        "identical_iterates": true,
+        "identical_gamma": true,
+        "n_compared": 3020
+      }
+    ],
+    "no_leakage": {
+      "same_universe": true,
+      "identical_weights": true,
+      "compared": [
+        "IRFBSM_relaxed_mu|successive",
+        "IRFBSM_relaxed_mu|vip",
+        "Brodie|lars_exact"
+      ]
+    },
+    "weights_used": {
+      "FBM|successive": {
+        "sum_minus_1": 0.0,
+        "min": 2.3129646346357427e-18
+      },
+      "Tseng|successive": {
+        "sum_minus_1": 2.220446049250313e-16,
+        "min": 0.0
+      },
+      "Tseng_LS|successive": {
+        "sum_minus_1": 0.0,
+        "min": 0.0
+      },
+      "RFBSM|successive": {
+        "sum_minus_1": -2.220446049250313e-16,
+        "min": 0.0
+      },
+      "IRFBSM|successive": {
+        "sum_minus_1": 4.440892098500626e-16,
+        "min": 0.0
+      },
+      "IRFBSM_relaxed_mu|successive": {
+        "sum_minus_1": 0.0,
+        "min": 0.0
+      },
+      "FBM|vip": {
+        "sum_minus_1": 0.0,
+        "min": 0.0
+      },
+      "Tseng|vip": {
+        "sum_minus_1": -2.220446049250313e-16,
+        "min": 0.0
+      },
+      "Tseng_LS|vip": {
+        "sum_minus_1": 0.0,
+        "min": 0.0
+      },
+      "RFBSM|vip": {
+        "sum_minus_1": 0.0,
+        "min": 0.0
+      },
+      "IRFBSM|vip": {
+        "sum_minus_1": 0.0,
+        "min": 0.0
+      },
+      "IRFBSM_relaxed_mu|vip": {
+        "sum_minus_1": 4.440892098500626e-16,
+        "min": 0.0
+      },
+      "Brodie|lars_exact": {
+        "sum_minus_1": 2.220446049250313e-16,
+        "min": 0.0
+      },
+      "Naive|none": {
+        "sum_minus_1": -1.1102230246251565e-16,
+        "min": 0.020833333333333332
+      }
+    },
+    "regression_stage06_iterations": [
+      {
+        "method": "FBM",
+        "stop": "successive",
+        "new": 913,
+        "old": 913,
+        "equal": true
+      },
+      {
+        "method": "Tseng",
+        "stop": "successive",
+        "new": 1581,
+        "old": 1581,
+        "equal": true
+      },
+      {
+        "method": "Tseng_LS",
+        "stop": "successive",
+        "new": 1180,
+        "old": 1180,
+        "equal": true
+      },
+      {
+        "method": "RFBSM",
+        "stop": "successive",
+        "new": 2762,
+        "old": 2762,
+        "equal": true
+      },
+      {
+        "method": "IRFBSM",
+        "stop": "successive",
+        "new": 2555,
+        "old": 2555,
+        "equal": true
+      },
+      {
+        "method": "IRFBSM_relaxed_mu",
+        "stop": "successive",
+        "new": 2393,
+        "old": 2393,
+        "equal": true
+      },
+      {
+        "method": "FBM",
+        "stop": "vip",
+        "new": 786,
+        "old": 786,
+        "equal": true
+      },
+      {
+        "method": "Tseng",
+        "stop": "vip",
+        "new": 1745,
+        "old": 1745,
+        "equal": true
+      },
+      {
+        "method": "Tseng_LS",
+        "stop": "vip",
+        "new": 1767,
+        "old": 1767,
+        "equal": true
+      },
+      {
+        "method": "RFBSM",
+        "stop": "vip",
+        "new": 3365,
+        "old": 3365,
+        "equal": true
+      },
+      {
+        "method": "IRFBSM",
+        "stop": "vip",
+        "new": 3019,
+        "old": 3019,
+        "equal": true
+      },
+      {
+        "method": "IRFBSM_relaxed_mu",
+        "stop": "vip",
+        "new": 2760,
+        "old": 2760,
+        "equal": true
+      }
+    ],
+    "oos": {
+      "FBM|successive": {
+        "n_months": 12,
+        "m": 0.13948436341333853,
+        "sigma": 0.07381127150011392,
+        "sharpe": 1.8897434033923024
+      },
+      "Tseng|successive": {
+        "n_months": 12,
+        "m": 0.13954860216710702,
+        "sigma": 0.07386565550525791,
+        "sharpe": 1.8892217392855015
+      },
+      "Tseng_LS|successive": {
+        "n_months": 12,
+        "m": 0.1395706846173254,
+        "sigma": 0.07388470257252461,
+        "sharpe": 1.8890335855426095
+      },
+      "RFBSM|successive": {
+        "n_months": 12,
+        "m": 0.13969226133055676,
+        "sigma": 0.07398663953448377,
+        "sharpe": 1.8880741470282463
+      },
+      "IRFBSM|successive": {
+        "n_months": 12,
+        "m": 0.13966405358430536,
+        "sigma": 0.07396297584470203,
+        "sharpe": 1.8882968402671363
+      },
+      "IRFBSM_relaxed_mu|successive": {
+        "n_months": 12,
+        "m": 0.13964310537528185,
+        "sigma": 0.07394536861847827,
+        "sharpe": 1.8884631719908194
+      },
+      "FBM|vip": {
+        "n_months": 12,
+        "m": 0.1395469400157332,
+        "sigma": 0.07386426695785857,
+        "sharpe": 1.8892347512952137
+      },
+      "Tseng|vip": {
+        "n_months": 12,
+        "m": 0.1395031440065788,
+        "sigma": 0.07382718193623779,
+        "sharpe": 1.8895905322116082
+      },
+      "Tseng_LS|vip": {
+        "n_months": 12,
+        "m": 0.13943936201715465,
+        "sigma": 0.07377314923953394,
+        "sharpe": 1.890109930977857
+      },
+      "RFBSM|vip": {
+        "n_months": 12,
+        "m": 0.13954672246906702,
+        "sigma": 0.07386406893534016,
+        "sharpe": 1.8892368709233278
+      },
+      "IRFBSM|vip": {
+        "n_months": 12,
+        "m": 0.1395467497089274,
+        "sigma": 0.07386409230438513,
+        "sharpe": 1.8892366419920499
+      },
+      "IRFBSM_relaxed_mu|vip": {
+        "n_months": 12,
+        "m": 0.1395466198994203,
+        "sigma": 0.07386398220815245,
+        "sharpe": 1.88923770053679
+      },
+      "Brodie|lars_exact": {
+        "n_months": 12,
+        "m": 0.13942202128469455,
+        "sigma": 0.0737584031847848,
+        "sharpe": 1.8902527070089166
+      },
+      "Naive|none": {
+        "n_months": 12,
+        "m": 0.05897873326374119,
+        "sigma": 0.1064718146606716,
+        "sharpe": 0.5539375228243073
+      }
+    }
+  },
+  "FF100": {
+    "c0": [
+      {
+        "stop_id": "successive",
+        "iterations_irfbsm": 5756,
+        "iterations_c0": 5756,
+        "identical_iterates": true,
+        "identical_gamma": true,
+        "n_compared": 5757
+      },
+      {
+        "stop_id": "vip",
+        "iterations_irfbsm": 7044,
+        "iterations_c0": 7044,
+        "identical_iterates": true,
+        "identical_gamma": true,
+        "n_compared": 7045
+      }
+    ],
+    "no_leakage": {
+      "same_universe": true,
+      "identical_weights": true,
+      "compared": [
+        "IRFBSM_relaxed_mu|successive",
+        "IRFBSM_relaxed_mu|vip",
+        "Brodie|lars_exact"
+      ]
+    },
+    "weights_used": {
+      "FBM|successive": {
+        "sum_minus_1": -2.220446049250313e-16,
+        "min": 0.0
+      },
+      "Tseng|successive": {
+        "sum_minus_1": 2.220446049250313e-16,
+        "min": 0.0
+      },
+      "Tseng_LS|successive": {
+        "sum_minus_1": 2.220446049250313e-16,
+        "min": 0.0
+      },
+      "RFBSM|successive": {
+        "sum_minus_1": -3.3306690738754696e-16,
+        "min": 0.0
+      },
+      "IRFBSM|successive": {
+        "sum_minus_1": -3.3306690738754696e-16,
+        "min": 0.0
+      },
+      "IRFBSM_relaxed_mu|successive": {
+        "sum_minus_1": 2.220446049250313e-16,
+        "min": 0.0
+      },
+      "FBM|vip": {
+        "sum_minus_1": 0.0,
+        "min": 1.1445598192011923e-18
+      },
+      "Tseng|vip": {
+        "sum_minus_1": -2.220446049250313e-16,
+        "min": 0.0
+      },
+      "Tseng_LS|vip": {
+        "sum_minus_1": 2.220446049250313e-16,
+        "min": 0.0
+      },
+      "RFBSM|vip": {
+        "sum_minus_1": -2.220446049250313e-16,
+        "min": 0.0
+      },
+      "IRFBSM|vip": {
+        "sum_minus_1": 2.220446049250313e-16,
+        "min": 0.0
+      },
+      "IRFBSM_relaxed_mu|vip": {
+        "sum_minus_1": -2.220446049250313e-16,
+        "min": 0.0
+      },
+      "Brodie|lars_exact": {
+        "sum_minus_1": 0.0,
+        "min": 0.0
+      },
+      "Naive|none": {
+        "sum_minus_1": 2.220446049250313e-16,
+        "min": 0.010309278350515464
+      }
+    },
+    "regression_stage06_iterations": "not comparable: D1 universe (N differs from old fill-zero run)",
+    "oos": {
+      "FBM|successive": {
+        "n_months": 12,
+        "m": 0.10448230394193667,
+        "sigma": 0.07423197982704144,
+        "sharpe": 1.4075106737739946
+      },
+      "Tseng|successive": {
+        "n_months": 12,
+        "m": 0.1039146669089051,
+        "sigma": 0.07438137094299659,
+        "sharpe": 1.397052320917046
+      },
+      "Tseng_LS|successive": {
+        "n_months": 12,
+        "m": 0.10370084659262183,
+        "sigma": 0.0744364472841638,
+        "sharpe": 1.3931461048475369
+      },
+      "RFBSM|successive": {
+        "n_months": 12,
+        "m": 0.1027825826376304,
+        "sigma": 0.07466664217078377,
+        "sharpe": 1.3765528976452097
+      },
+      "IRFBSM|successive": {
+        "n_months": 12,
+        "m": 0.10293930445479535,
+        "sigma": 0.07462796142773995,
+        "sharpe": 1.3793664262753371
+      },
+      "IRFBSM_relaxed_mu|successive": {
+        "n_months": 12,
+        "m": 0.10308305956602745,
+        "sigma": 0.07459226561095217,
+        "sharpe": 1.3819537283352346
+      },
+      "FBM|vip": {
+        "n_months": 12,
+        "m": 0.10392689044182254,
+        "sigma": 0.07437828315014709,
+        "sharpe": 1.3972746619066996
+      },
+      "Tseng|vip": {
+        "n_months": 12,
+        "m": 0.10436847896995613,
+        "sigma": 0.0742623505951349,
+        "sharpe": 1.4054023086200769
+      },
+      "Tseng_LS|vip": {
+        "n_months": 12,
+        "m": 0.10494768354642126,
+        "sigma": 0.0741049168632817,
+        "sharpe": 1.416204052155436
+      },
+      "RFBSM|vip": {
+        "n_months": 12,
+        "m": 0.1039355951118078,
+        "sigma": 0.07437594540605585,
+        "sharpe": 1.3974356163726174
+      },
+      "IRFBSM|vip": {
+        "n_months": 12,
+        "m": 0.10393460246183181,
+        "sigma": 0.07437620531574193,
+        "sharpe": 1.3974173866575814
+      },
+      "IRFBSM_relaxed_mu|vip": {
+        "n_months": 12,
+        "m": 0.10393719486101868,
+        "sigma": 0.07437553230286956,
+        "sharpe": 1.3974648872127613
+      },
+      "Brodie|lars_exact": {
+        "n_months": 12,
+        "m": 0.1050735504475129,
+        "sigma": 0.07407062574272896,
+        "sharpe": 1.4185589684697284
+      },
+      "Naive|none": {
+        "n_months": 12,
+        "m": 0.18174608038756565,
+        "sigma": 0.11063184117025737,
+        "sharpe": 1.6428008289934062
+      }
+    }
+  }
+}

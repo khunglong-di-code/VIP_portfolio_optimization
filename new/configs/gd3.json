@@ -1,0 +1,41 @@
+{
+  "stage": "new-GD3",
+  "base_config": "new/configs/experiment.json (unchanged; D1-D12 kept)",
+  "source_run": "gd2_20261212 (FF48, FF100); not rerun",
+  "statistics": {
+    "series": "returns_oos.csv return_gross (monthly, buy-and-hold 12m, gross of costs)",
+    "pairs": [["IRFBSM_relaxed_mu", "Brodie"], ["IRFBSM_relaxed_mu", "Naive"]],
+    "stops": ["successive", "vip"],
+    "datasets": ["FF48", "FF100"],
+    "H0": "SR_a = SR_b (SR = mu/sigma of raw monthly returns, no risk-free)",
+    "H1": "SR_a != SR_b (two-sided)",
+    "alpha": [0.05, 0.01],
+    "jk_memmel": "BLOCKED: Jobson-Korkie (1981) and Memmel (2003) PDFs not in workspace; formula not verified against source",
+    "ledoit_wolf_2008": {"method": "Boot-TS (section 3.2.2, Algorithm 3.1, p-value (9))", "implementation": "experiments/ledoit_wolf_2008.py (read-only reuse)",
+                          "blocks": [1, 2, 4, 6, 8, 10], "K": 1000, "M_calib": 499, "M": 4999, "seed": 20261211,
+                          "var_model": "VAR(1) with intercept + stationary bootstrap of residuals, mean block 5, burn-in 100",
+                          "identical_tol": 1e-12, "max_degenerate_frac": 0.01},
+    "multiplicity": "raw p-values, individual tests, no correction",
+    "workers": 4
+  },
+  "economics": {
+    "turnover_primary": "GD3 user instruction: trading turnover with price drift. At end of June of year t (t=1..29) the drifted weights x~_t (after 12 months buy-and-hold) are rebalanced to the new target x_{t+1}: TO_t = 0.5*||x_{t+1} - x~_t||_1 on the full asset index (assets outside the window universe have weight 0)",
+    "turnover_secondary": "Son (3.1) target turnover 0.5*||x_{t+1} - x_t||_1 (as experiment.json D9), reported for comparison only",
+    "initial_purchase": "D9: TO_0 = 0.5*||x_1 - 0||_1 = 0.5 charged in W01 for every method incl. Naive; excluded from turnover mean/std (29 rebalances)",
+    "fee": 0.005,
+    "fee_timing": "charged at the rebalance date (start of July), assigned to the 12-month window that starts then",
+    "net_return": "D9: per period m_net = m_p - fee * sum(TO in period)/years (annualized decimal); sigma unchanged",
+    "utility": "D9: U_p = m_p - (gamma_risk/2) sigma_p^2, gamma_risk=2, m_p=12*mean, sigma_p=sqrt(12)*std(ddof=1) over the 60 months of the period; full period = mean of 6 period utilities",
+    "gain": "100*(U - U_naive)/U_naive if U_naive > 0 else absolute difference",
+    "main_stop": "vip (successive reported separately in analysis CSV)"
+  },
+  "sensitivity": {
+    "stop": "vip", "tol": 1e-5,
+    "c_grid": [0, 0.1, 0.5, 1], "c_fixed_p": 1.1,
+    "p_grid": [1.1, 1.5, 2, 3], "p_fixed_c": 0.5,
+    "reuse": {"c=0": "IRFBSM from gd2_20261212 (mu + 0.0 == mu exactly; identical iterates verified in pilot)", "c=0.5,p=1.1": "IRFBSM_relaxed_mu vip from gd2_20261212"},
+    "new_runs": "c in {0.1, 1} (p=1.1), p in {1.5, 2, 3} (c=0.5): 5 configs x 30 windows x 2 datasets = 300 runs, 3 repeats CPU median, 4 workers pinned to P-cores",
+    "gamma_history": "step-size change events (k, gamma) from every run; reused configs re-run once untimed to extract gamma history and verify identical iterations",
+    "official_config": "c=0.5, p=1.1 (not reselected)"
+  }
+}

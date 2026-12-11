@@ -1,0 +1,16 @@
+test_equals_fixed_weight_for_single_month (new.tests.test_new_gd1.TestBuyAndHold.test_equals_fixed_weight_for_single_month) ... ok
+test_hand_computed (new.tests.test_new_gd1.TestBuyAndHold.test_hand_computed) ... ok
+test_input_not_mutated (new.tests.test_new_gd1.TestBuyAndHold.test_input_not_mutated) ... ok
+test_performance (new.tests.test_new_gd1.TestMetrics.test_performance) ... ok
+test_turnover_and_initial (new.tests.test_new_gd1.TestMetrics.test_turnover_and_initial) ... ok
+test_utility_matches_son_table (new.tests.test_new_gd1.TestMetrics.test_utility_matches_son_table) ... ok
+test_zero_vol_undefined (new.tests.test_new_gd1.TestMetrics.test_zero_vol_undefined) ... ok
+test_exclude_train_sentinel (new.tests.test_new_gd1.TestUniverse.test_exclude_train_sentinel) ... ok
+test_test_sentinel_does_not_change_universe (new.tests.test_new_gd1.TestUniverse.test_test_sentinel_does_not_change_universe) ... ok
+test_train_unchanged_when_test_altered (new.tests.test_new_gd1.TestUniverse.test_train_unchanged_when_test_altered) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.023s
+
+OK
+exit=0

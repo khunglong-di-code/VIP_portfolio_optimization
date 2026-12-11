@@ -1,0 +1,293 @@
+{
+  "status": "APPROVED_SETUP_GD1 (D1-D12 approved by user 2026-12-12); pilot W01 only",
+  "plan": "new/KE_HOACH_THUC_NGHIEM_NEW.md (copy of root KE_HOACH_THUC_NGHIEM_NEW.md, sha256 ff7d7a00cd024a4deb2be44af26e7822e39ca32efe39e18b5343aa0efdc4d1a9)",
+  "open_decisions": "D1-D12 approved as recommended in docs/stage_01.md section 5. D12: user to add Jobson-Korkie (1981) and Memmel (2003) PDFs to reference/ before GD3.",
+  "data": {
+    "datasets": [
+      "FF48",
+      "FF100"
+    ],
+    "manifest": "new/data/input_manifest.json",
+    "files": {
+      "FF48": "Data/FF48_AVG_Value_Weighted_Returns_Monthly.xlsx",
+      "FF100": "Data/FF100_AVG_Value_Weighted_Returns_Monthly.xlsx"
+    },
+    "unit": "percent in file -> decimal (/100 once)",
+    "sentinels": [
+      -99.99,
+      -999,
+      "NaN"
+    ],
+    "minus_100_is_sentinel": false,
+    "missing_policy": "D1: per window, exclude assets with any sentinel in the 60 training months (universe from train only); sentinel cells of kept assets in the test months are filled with 0"
+  },
+  "rolling": {
+    "first_train": "1971-07",
+    "last_test": "2006-06",
+    "train_months": 60,
+    "test_months": 12,
+    "stride": 12,
+    "n_windows": 30,
+    "oos": [
+      "1976-07",
+      "2006-06"
+    ],
+    "periods_5y": [
+      [
+        "1976-07",
+        "1981-06"
+      ],
+      [
+        "1981-07",
+        "1986-06"
+      ],
+      [
+        "1986-07",
+        "1991-06"
+      ],
+      [
+        "1991-07",
+        "1996-06"
+      ],
+      [
+        "1996-07",
+        "2001-06"
+      ],
+      [
+        "2001-07",
+        "2006-06"
+      ]
+    ]
+  },
+  "model": {
+    "name": "Son (1.9), no short sales",
+    "objective": "||R x - rho 1_T||^2 / T + lambda ||x||_1",
+    "C": "{x : 1'x = 1, mu_hat'x = rho, x >= 0}",
+    "mu_hat": "mean(R_train, axis=0)",
+    "rho": "mean(mu_hat) (1/N in-sample return)",
+    "B": "(2/T) R'(R x - rho 1_T)",
+    "L": "(2/T) ||R||_2^2",
+    "resolvent": "J_{gamma A} = P_C exactly (||x||_1 = 1'x on C); NOT P_C o prox_{gamma lambda ||.||_1}",
+    "lambda": "D3: 1e-3 fixed, no grid, no lambda table/figure",
+    "reference_solver": "CLARABEL (cvxpy) + SLSQP cross-check + KKT, as experiments/reference_solver.py"
+  },
+  "methods": [
+    {
+      "id": "FBM",
+      "label": "FBM",
+      "role": "computational",
+      "gamma": "1.99/L"
+    },
+    {
+      "id": "Tseng",
+      "label": "MFBSM-Tseng",
+      "role": "computational",
+      "gamma": "0.99/L"
+    },
+    {
+      "id": "Tseng_LS",
+      "label": "MFBSM-Tseng-LS",
+      "role": "computational",
+      "sigma": "5/L",
+      "mu": 0.9,
+      "beta": 0.5,
+      "max_backtracks": 60
+    },
+    {
+      "id": "RFBSM",
+      "label": "RFBSM",
+      "role": "computational",
+      "gamma0": "1/L",
+      "theta": 0.8,
+      "mu": 0.5
+    },
+    {
+      "id": "IRFBSM",
+      "label": "IRFBSM",
+      "role": "original, direct comparison",
+      "gamma0": "1/L",
+      "theta": 0.8,
+      "mu": 0.5,
+      "alpha": 0.1
+    },
+    {
+      "id": "IRFBSM_relaxed_mu",
+      "label": "IRMFBFM nới lỏng",
+      "role": "proposed",
+      "gamma0": "1/L",
+      "theta": 0.8,
+      "mu": 0.5,
+      "alpha": 0.1,
+      "c": 0.5,
+      "p": 1.1,
+      "mu_k": "c/(k+1)^p, code k>=1 (LaTeX k>=0: c/(k+2)^p)"
+    },
+    {
+      "id": "Brodie",
+      "label": "Brodie’s Alg.",
+      "role": "portfolio benchmark",
+      "method": "D5: LARS w_pos (experiments/brodie_lars.py); in OOS tables (same weights for both stop criteria), not in iteration/CPU tables; breakpoints and LARS CPU in a footnote"
+    },
+    {
+      "id": "Naive",
+      "label": "Naive (1/N)",
+      "role": "portfolio benchmark",
+      "method": "x = 1/N, no solver"
+    }
+  ],
+  "solver_common": {
+    "x0": "1_N/N",
+    "x_minus1": "x0",
+    "max_iter": 100000,
+    "store_history": "only for W30 vip (and representative windows), separate untimed run"
+  },
+  "stopping": [
+    {
+      "id": "successive",
+      "label": "Sai số giữa hai xấp xỉ liên tiếp",
+      "residual": "||x^{k+1} - x^k||_2",
+      "tol": 1e-05,
+      "checked_after_real_iteration": true,
+      "old_code_case": 1
+    },
+    {
+      "id": "vip",
+      "label": "Phần dư VIP",
+      "residual": "||x - P_C(x - gamma_ref B(x))||_2 + r_feas(x)",
+      "tol": 1e-05,
+      "gamma_ref": "D4: 1/L per window, common to all solvers",
+      "old_code_case": 3
+    }
+  ],
+  "quality_flags": [
+    "stop_met",
+    "feasible",
+    "optimal_verified",
+    "max_iter",
+    "error"
+  ],
+  "weight_used": "D6: P_C(x_raw) for every solver; store raw, projected, correction norm; non-optimal successive solutions kept with quality flags",
+  "timing": {
+    "measure": "time.process_time around solver call (incl. stopping checks), plus perf_counter wall",
+    "repeats": 3,
+    "workers": "D7: <=4 workers pinned to P-cores CPU {0,2,4,6}; pilot runs sequentially pinned to CPU 0",
+    "blas_threads_per_worker": 1,
+    "excluded": [
+      "data loading",
+      "reference solver",
+      "plotting",
+      "history recording"
+    ],
+    "statistic": "median of time.process_time"
+  },
+  "reuse_old_runs": "D8: rerun all in new/; old stage06 runs used only as regression check (FF48 identical iterations; FF100 not comparable under D1)",
+  "trading": {
+    "returns": "D2: buy_and_hold_12m: target set at end of June, weights drift with monthly returns, no intra-year rebalancing",
+    "turnover": "0.5*||x_{t+1} - x_t||_1 between consecutive annual targets (Son 3.1); 29 changes",
+    "initial_purchase": "D9: TO_1 = 0.5*||x_1 - 0||_1 charged in W01 for every method incl. Naive; T07 mean/std over the 29 changes only",
+    "active_threshold": 1e-05
+  },
+  "metrics": {
+    "m": "12*mean(r)",
+    "sigma": "sqrt(12)*std(r, ddof=1)",
+    "sharpe": "m/sigma (no risk-free)",
+    "full_period": "recomputed from 360 months, never averaged from 5y Sharpe"
+  },
+  "economics": {
+    "gamma_risk": 2,
+    "fee": 0.005,
+    "utility": "D9: per 5y period U = m_p - (gamma_risk/2) sigma_p^2 from its 60 monthly gross returns (annualized, decimal); full period = mean of the 6 period utilities",
+    "net": "D9: m_net = m_p - fee * sum(TO in period)/5 ; sigma unchanged",
+    "gain": "100*(U - U_naive)/U_naive if U_naive > 0 else absolute difference",
+    "datasets": "D11: FF48 and FF100 (T15-T17 kept)"
+  },
+  "statistics": {
+    "pairs": [
+      [
+        "IRFBSM_relaxed_mu",
+        "Brodie"
+      ],
+      [
+        "IRFBSM_relaxed_mu",
+        "Naive"
+      ]
+    ],
+    "jk_memmel": "two-sided, iid normal assumption",
+    "ledoit_wolf_2008": {
+      "implementation": "experiments/ledoit_wolf_2008.py",
+      "blocks": [
+        1,
+        2,
+        4,
+        6,
+        8,
+        10
+      ],
+      "K": 1000,
+      "M_calib": 499,
+      "M": 4999,
+      "alpha": 0.05,
+      "seed": 20261211
+    },
+    "multiplicity": "raw p-values, individual tests, no Holm in main table",
+    "significance_marks": {
+      "**": "p<0.01 in at least one test",
+      "*": "p<0.05 in at least one test"
+    }
+  },
+  "sensitivity": {
+    "stop": "vip",
+    "tol": 1e-05,
+    "c_grid": [
+      0,
+      0.1,
+      0.5,
+      1
+    ],
+    "c_fixed_p": 1.1,
+    "p_grid": [
+      1.1,
+      1.5,
+      2,
+      3
+    ],
+    "p_fixed_c": 0.5,
+    "windows": "D10: all 30",
+    "datasets": "D10: FF48 and FF100"
+  },
+  "compute": {
+    "max_workers": 10,
+    "checkpoint_resume": true,
+    "run_id_and_config_hash": true
+  },
+  "solver_params": {
+    "note": "machine-readable copy of 'methods'; step = multiplier/L",
+    "step_multiplier": {
+      "FBM": 1.99,
+      "Tseng": 0.99,
+      "Tseng_LS": 5.0,
+      "RFBSM": 1.0,
+      "IRFBSM": 1.0,
+      "IRFBSM_relaxed_mu": 1.0
+    },
+    "irfbsm": {
+      "mu": 0.5,
+      "theta": 0.8,
+      "alpha": 0.1
+    },
+    "relaxed_mu": {
+      "c": 0.5,
+      "p": 1.1
+    },
+    "line_search": {
+      "mu": 0.9,
+      "beta": 0.5,
+      "max_backtracks": 60
+    },
+    "max_iter": 100000,
+    "tol": 1e-05,
+    "strict": true,
+    "active_threshold": 1e-05,
+    "lambda_reg": 0.001
+  }
+}

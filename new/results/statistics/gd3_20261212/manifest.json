@@ -1,0 +1,11 @@
+{
+  "fingerprint": {
+    "gd3_sha256": "66364c121f41fb2174a711b06e973829c52dfa73e777a6df9c30ff4d4bfa4c8f",
+    "lw_code_sha256": "7937161a4309e9064d0efb08d37276555a6de1a6eea150e26219a1c3fe63c9ec",
+    "returns_sha256": {
+      "FF48": "6673c2c8f74b9f0f36fbe66723ba56c605f5997d21b34c7b1f8a4fa435b2696f",
+      "FF100": "b9d270ba76c03af8257b5a12fc2753b44736e1db5e959689e7624ac2b753da2a"
+    }
+  },
+  "source_run": "gd2_20261212"
+}
